@@ -1,0 +1,39 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    volumes:
+      - ..:/workspace:cached
+      - node_modules:/workspace/frontend/node_modules
+    
+    command: sleep infinity
+    
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - SENDER_EMAIL=${SENDER_EMAIL}
+      - SENDER_NAME=${SENDER_NAME}
+      - SENDER_PASSKEY=${SENDER_PASSKEY}
+      - UPLOAD_DIR=/tmp/uploads3
+      - VITE_API_URL=http://localhost:8080
+      - PYTHONUSERBASE=/home/vscode/.local
+      - PATH=/home/vscode/.local/bin:$PATH
+    
+    ports:
+      - "8080:8080"
+      - "5173:5173"
+    
+    networks:
+      - acord-network
+    
+    # Keep container running
+    stdin_open: true
+    tty: true
+
+networks:
+  acord-network:
+    driver: bridge
+
+volumes:
+  node_modules:
